@@ -1,0 +1,1009 @@
+{
+  "input": {
+    "workflow": {
+      "3": {
+        "inputs": {
+          "seed": 38749395,
+          "steps": 20,
+          "cfg": 3.5,
+          "sampler_name": "euler",
+          "scheduler": "simple",
+          "denoise": 1,
+          "model": [
+            "151",
+            0
+          ],
+          "positive": [
+            "6",
+            0
+          ],
+          "negative": [
+            "7",
+            0
+          ],
+          "latent_image": [
+            "5",
+            0
+          ]
+        },
+        "class_type": "KSampler",
+        "_meta": {
+          "title": "KSampler"
+        }
+      },
+      "5": {
+        "inputs": {
+          "value": 1280
+        },
+        "class_type": "EmptyLatentImage",
+        "_meta": {
+          "title": "EmptyLatentImage"
+        }
+      },
+      "6": {
+        "inputs": {
+          "text": [
+            "42",
+            0
+          ],
+          "clip": [
+            "140",
+            0
+          ]
+        },
+        "class_type": "CLIPTextEncode",
+        "_meta": {
+          "title": "CLIP Text Encode (Positive Prompt)"
+        }
+      },
+      "7": {
+        "inputs": {
+          "text": "(3d, cgi, render, illustration, anime, cartoon, sketch, drawing, painting:1.2), source_anime, source_cartoon, source_furry, source_pony, (text, watermark, logo, signature:1.1), horse, pony, animal, snout, muzzle, horse face, long face, pointy ears, furry, anthro, feral, hooves, tail, mane, creature, monster, non-human, worst quality, low quality, normal quality, bad quality, poor quality, jpeg artifacts, blurry, bad anatomy, bad hands, missing fingers, extra fingers, extra digits, fewer digits, mutated hands, poorly drawn face, mutation, deformed, ugly, bad proportions, gross proportions, unnatural body, distorte, score_4, score_5, score_6",
+          "clip": [
+            "140",
+            0
+          ]
+        },
+        "class_type": "CLIPTextEncode",
+        "_meta": {
+          "title": "CLIP Text Encode (Negative Prompt)"
+        }
+      },
+      "8": {
+        "inputs": {
+          "samples": [
+            "3",
+            0
+          ],
+          "vae": [
+            "25",
+            0
+          ]
+        },
+        "class_type": "VAEDecode",
+        "_meta": {
+          "title": "VAEDecode"
+        }
+      },
+      "25": {
+        "inputs": {
+          "filename": "pony/ponyv5_cyberrealismvae.safetensors"
+        },
+        "class_type": "VAELoader",
+        "_meta": {
+          "title": "VAELoader"
+        }
+      },
+      "42": {
+        "inputs": {
+          "text": "Base Description::25-year-old asian woman, medium length straight black hair, brown eyes, athletic build, fair skin with light freckles, distinct facial features",
+          "input_string": [
+            "180",
+            0
+          ]
+        },
+        "class_type": "StringMultiReplace",
+        "_meta": {
+          "title": "StringMultiReplace"
+        }
+      },
+      "45": {
+        "inputs": {
+          "value": 100,
+          "image": [
+            "8",
+            0
+          ]
+        },
+        "class_type": "CannyEdgePreprocessor",
+        "_meta": {
+          "title": "CannyEdgePreprocessor"
+        }
+      },
+      "46": {
+        "inputs": {
+          "value": 512,
+          "image": [
+            "8",
+            0
+          ]
+        },
+        "class_type": "Zoe-DepthMapPreprocessor",
+        "_meta": {
+          "title": "Zoe-DepthMapPreprocessor"
+        }
+      },
+      "56": {
+        "inputs": {
+          "image": "1774373079045.png"
+        },
+        "class_type": "LoadImage",
+        "_meta": {
+          "title": "LoadImage"
+        }
+      },
+      "57": {
+        "inputs": {
+          "image": "1774373079045.png"
+        },
+        "class_type": "LoadImage",
+        "_meta": {
+          "title": "LoadImage"
+        }
+      },
+      "58": {
+        "inputs": {
+          "images.image0": [
+            "56",
+            0
+          ],
+          "images.image1": [
+            "57",
+            0
+          ]
+        },
+        "class_type": "BatchImagesNode",
+        "_meta": {
+          "title": "BatchImagesNode"
+        }
+      },
+      "62": {
+        "inputs": {
+          "filename": "flux1/flux1_vae.safetensors"
+        },
+        "class_type": "VAELoader",
+        "_meta": {
+          "title": "VAELoader"
+        }
+      },
+      "68": {
+        "inputs": {
+          "samples": [
+            "88",
+            0
+          ],
+          "vae": [
+            "62",
+            0
+          ]
+        },
+        "class_type": "VAEDecode",
+        "_meta": {
+          "title": "VAEDecode"
+        }
+      },
+      "69": {
+        "inputs": {
+          "images": [
+            "68",
+            0
+          ]
+        },
+        "class_type": "PreviewImage",
+        "_meta": {
+          "title": "PreviewImage"
+        }
+      },
+      "70": {
+        "inputs": {
+          "images": [
+            "154",
+            0
+          ]
+        },
+        "class_type": "PreviewImage",
+        "_meta": {
+          "title": "PreviewImage"
+        }
+      },
+      "71": {
+        "inputs": {
+          "conditioning": [
+            "93",
+            0
+          ]
+        },
+        "class_type": "ConditioningZeroOut",
+        "_meta": {
+          "title": "ConditioningZeroOut"
+        }
+      },
+      "72": {
+        "inputs": {
+          "images": [
+            "45",
+            0
+          ]
+        },
+        "class_type": "PreviewImage",
+        "_meta": {
+          "title": "PreviewImage"
+        }
+      },
+      "88": {
+        "inputs": {
+          "seed": 1,
+          "steps": 30,
+          "cfg": 1,
+          "sampler_name": "euler",
+          "scheduler": "simple",
+          "denoise": 1,
+          "model": [
+            "99",
+            0
+          ],
+          "positive": [
+            "173",
+            0
+          ],
+          "negative": [
+            "173",
+            1
+          ],
+          "latent_image": [
+            "120",
+            0
+          ]
+        },
+        "class_type": "KSampler",
+        "_meta": {
+          "title": "KSampler"
+        }
+      },
+      "93": {
+        "inputs": {
+          "value": 3.5,
+          "conditioning": [
+            "6",
+            0
+          ]
+        },
+        "class_type": "FluxGuidance",
+        "_meta": {
+          "title": "FluxGuidance"
+        }
+      },
+      "98": {
+        "inputs": {
+          "filename": "flux1/flux1-dev-fp8-e4m3fn.safetensors"
+        },
+        "class_type": "UNETLoader",
+        "_meta": {
+          "title": "UNETLoader"
+        }
+      },
+      "99": {
+        "inputs": {
+          "value": 1.15,
+          "model": [
+            "157",
+            0
+          ]
+        },
+        "class_type": "ModelSamplingFlux",
+        "_meta": {
+          "title": "ModelSamplingFlux"
+        }
+      },
+      "111": {
+        "inputs": {
+          "control_net_name": "flux1/flux1_controlnet_union.safetensors"
+        },
+        "class_type": "ControlNetLoader",
+        "_meta": {
+          "title": "ControlNetLoader"
+        }
+      },
+      "112": {
+        "inputs": {
+          "text": "depth",
+          "control_net": [
+            "111",
+            0
+          ]
+        },
+        "class_type": "SetUnionControlNetType",
+        "_meta": {
+          "title": "SetUnionControlNetType"
+        }
+      },
+      "113": {
+        "inputs": {
+          "filename": "canny/lineart/anime_lineart/mlsd",
+          "control_net": [
+            "111",
+            0
+          ]
+        },
+        "class_type": "SetUnionControlNetType",
+        "_meta": {
+          "title": "SetUnionControlNetType"
+        }
+      },
+      "114": {
+        "inputs": {
+          "value": 0.36,
+          "positive": [
+            "162",
+            0
+          ],
+          "negative": [
+            "119",
+            0
+          ],
+          "control_net": [
+            "112",
+            0
+          ],
+          "image": [
+            "137",
+            0
+          ],
+          "vae": [
+            "62",
+            0
+          ]
+        },
+        "class_type": "ControlNetApplyAdvanced",
+        "_meta": {
+          "title": "ControlNetApplyAdvanced"
+        }
+      },
+      "115": {
+        "inputs": {
+          "value": 0.3,
+          "positive": [
+            "114",
+            0
+          ],
+          "negative": [
+            "114",
+            1
+          ],
+          "control_net": [
+            "113",
+            0
+          ],
+          "image": [
+            "45",
+            0
+          ],
+          "vae": [
+            "62",
+            0
+          ]
+        },
+        "class_type": "ControlNetApplyAdvanced",
+        "_meta": {
+          "title": "ControlNetApplyAdvanced"
+        }
+      },
+      "117": {
+        "inputs": {
+          "filename": "flux1/flux1_t5xxl_fp8_e4m3fn.safetensors"
+        },
+        "class_type": "DualCLIPLoader",
+        "_meta": {
+          "title": "DualCLIPLoader"
+        }
+      },
+      "118": {
+        "inputs": {
+          "text": [
+            "190",
+            0
+          ],
+          "clip": [
+            "117",
+            0
+          ]
+        },
+        "class_type": "CLIPTextEncode",
+        "_meta": {
+          "title": "CLIP Text Encode (Positive Prompt)"
+        }
+      },
+      "119": {
+        "inputs": {
+          "text": "",
+          "clip": [
+            "117",
+            0
+          ]
+        },
+        "class_type": "CLIPTextEncode",
+        "_meta": {
+          "title": "CLIP Text Encode (Negative Prompt)"
+        }
+      },
+      "120": {
+        "inputs": {
+          "value": 1024
+        },
+        "class_type": "EmptyLatentImage",
+        "_meta": {
+          "title": "EmptyLatentImage"
+        }
+      },
+      "121": {
+        "inputs": {
+          "pixels": [
+            "68",
+            0
+          ],
+          "vae": [
+            "122",
+            0
+          ]
+        },
+        "class_type": "VAEEncode",
+        "_meta": {
+          "title": "VAEEncode"
+        }
+      },
+      "122": {
+        "inputs": {
+          "filename": "flux2/flux2_vae.safetensors"
+        },
+        "class_type": "VAELoader",
+        "_meta": {
+          "title": "VAELoader"
+        }
+      },
+      "123": {
+        "inputs": {
+          "filename": "flux2/flux2_dev_fp8mixed.safetensors"
+        },
+        "class_type": "UNETLoader",
+        "_meta": {
+          "title": "UNETLoader"
+        }
+      },
+      "124": {
+        "inputs": {
+          "filename": "flux2/mistral_3_small_flux2_fp8.safetensors"
+        },
+        "class_type": "CLIPLoader",
+        "_meta": {
+          "title": "CLIPLoader"
+        }
+      },
+      "126": {
+        "inputs": {
+          "text": "",
+          "clip": [
+            "124",
+            0
+          ]
+        },
+        "class_type": "CLIPTextEncode",
+        "_meta": {
+          "title": "CLIP Text Encode (Negative Prompt)"
+        }
+      },
+      "129": {
+        "inputs": {
+          "text": "index_timestep_zero",
+          "conditioning": [
+            "131",
+            0
+          ]
+        },
+        "class_type": "FluxKontextMultiReferenceLatentMethod",
+        "_meta": {
+          "title": "FluxKontextMultiReferenceLatentMethod"
+        }
+      },
+      "130": {
+        "inputs": {
+          "image": [
+            "58",
+            0
+          ]
+        },
+        "class_type": "FluxKontextImageScale",
+        "_meta": {
+          "title": "FluxKontextImageScale"
+        }
+      },
+      "131": {
+        "inputs": {
+          "text": "",
+          "clip": [
+            "124",
+            0
+          ],
+          "vae": [
+            "122",
+            0
+          ],
+          "image1": [
+            "130",
+            0
+          ],
+          "prompt": [
+            "190",
+            0
+          ]
+        },
+        "class_type": "TextEncodeQwenImageEditPlus",
+        "_meta": {
+          "title": "TextEncodeQwenImageEditPlus"
+        }
+      },
+      "132": {
+        "inputs": {
+          "seed": 1,
+          "steps": 40,
+          "cfg": 1,
+          "sampler_name": "euler",
+          "scheduler": "beta",
+          "denoise": 0.25,
+          "model": [
+            "160",
+            0
+          ],
+          "positive": [
+            "136",
+            0
+          ],
+          "negative": [
+            "126",
+            0
+          ],
+          "latent_image": [
+            "121",
+            0
+          ]
+        },
+        "class_type": "KSampler",
+        "_meta": {
+          "title": "KSampler"
+        }
+      },
+      "133": {
+        "inputs": {
+          "samples": [
+            "132",
+            0
+          ],
+          "vae": [
+            "122",
+            0
+          ]
+        },
+        "class_type": "VAEDecode",
+        "_meta": {
+          "title": "VAEDecode"
+        }
+      },
+      "134": {
+        "inputs": {
+          "images": [
+            "133",
+            0
+          ]
+        },
+        "class_type": "PreviewImage",
+        "_meta": {
+          "title": "PreviewImage"
+        }
+      },
+      "136": {
+        "inputs": {
+          "value": 2.5,
+          "conditioning": [
+            "129",
+            0
+          ]
+        },
+        "class_type": "FluxGuidance",
+        "_meta": {
+          "title": "FluxGuidance"
+        }
+      },
+      "137": {
+        "inputs": {
+          "value": 5,
+          "image": [
+            "154",
+            0
+          ]
+        },
+        "class_type": "ImageBlur",
+        "_meta": {
+          "title": "ImageBlur"
+        }
+      },
+      "138": {
+        "inputs": {
+          "images": [
+            "137",
+            0
+          ]
+        },
+        "class_type": "PreviewImage",
+        "_meta": {
+          "title": "PreviewImage"
+        }
+      },
+      "140": {
+        "inputs": {
+          "filename": "pony/ponyv5_cyberrealism1.safetensors"
+        },
+        "class_type": "DualCLIPLoader",
+        "_meta": {
+          "title": "DualCLIPLoader"
+        }
+      },
+      "141": {
+        "inputs": {
+          "filename": "pony/ponyv5_cyberrealism.safetensors"
+        },
+        "class_type": "UNETLoader",
+        "_meta": {
+          "title": "UNETLoader"
+        }
+      },
+      "150": {
+        "inputs": {
+          "text": "On"
+        },
+        "class_type": "CR LoRA Stack",
+        "_meta": {
+          "title": "CR LoRA Stack"
+        }
+      },
+      "151": {
+        "inputs": {
+          "model": [
+            "141",
+            0
+          ],
+          "clip": [
+            "140",
+            0
+          ],
+          "lora_stack": [
+            "152",
+            0
+          ]
+        },
+        "class_type": "CR Apply LoRA Stack",
+        "_meta": {
+          "title": "CR Apply LoRA Stack"
+        }
+      },
+      "152": {
+        "inputs": {
+          "text": "Off",
+          "lora_stack": [
+            "150",
+            0
+          ]
+        },
+        "class_type": "CR LoRA Stack",
+        "_meta": {
+          "title": "CR LoRA Stack"
+        }
+      },
+      "154": {
+        "inputs": {
+          "filename": "depth_anything_vitl14.pth",
+          "image": [
+            "8",
+            0
+          ]
+        },
+        "class_type": "DepthAnythingPreprocessor",
+        "_meta": {
+          "title": "DepthAnythingPreprocessor"
+        }
+      },
+      "155": {
+        "inputs": {
+          "text": "On",
+          "lora_stack": [
+            "156",
+            0
+          ]
+        },
+        "class_type": "CR LoRA Stack",
+        "_meta": {
+          "title": "CR LoRA Stack"
+        }
+      },
+      "156": {
+        "inputs": {
+          "text": "On"
+        },
+        "class_type": "CR LoRA Stack",
+        "_meta": {
+          "title": "CR LoRA Stack"
+        }
+      },
+      "157": {
+        "inputs": {
+          "model": [
+            "177",
+            0
+          ],
+          "clip": [
+            "117",
+            0
+          ],
+          "lora_stack": [
+            "155",
+            0
+          ]
+        },
+        "class_type": "CR Apply LoRA Stack",
+        "_meta": {
+          "title": "CR Apply LoRA Stack"
+        }
+      },
+      "160": {
+        "inputs": {
+          "value": 1.15,
+          "model": [
+            "185",
+            0
+          ]
+        },
+        "class_type": "ModelSamplingFlux",
+        "_meta": {
+          "title": "ModelSamplingFlux"
+        }
+      },
+      "161": {
+        "inputs": {
+          "filename_prefix": "Google_Drive/flux2",
+          "images": [
+            "133",
+            0
+          ]
+        },
+        "class_type": "SaveImage",
+        "_meta": {
+          "title": "SaveImage"
+        }
+      },
+      "162": {
+        "inputs": {
+          "value": 3.5,
+          "conditioning": [
+            "118",
+            0
+          ]
+        },
+        "class_type": "FluxGuidance",
+        "_meta": {
+          "title": "FluxGuidance"
+        }
+      },
+      "163": {
+        "inputs": {
+          "filename_prefix": "Google_Drive/pony",
+          "images": [
+            "8",
+            0
+          ]
+        },
+        "class_type": "SaveImage",
+        "_meta": {
+          "title": "SaveImage"
+        }
+      },
+      "164": {
+        "inputs": {
+          "filename_prefix": "Google_Drive/flux1",
+          "images": [
+            "68",
+            0
+          ]
+        },
+        "class_type": "SaveImage",
+        "_meta": {
+          "title": "SaveImage"
+        }
+      },
+      "172": {
+        "inputs": {
+          "value": 864,
+          "face_detector": [
+            "175",
+            0
+          ],
+          "image": [
+            "8",
+            0
+          ]
+        },
+        "class_type": "ExtractFacePoseImage",
+        "_meta": {
+          "title": "ExtractFacePoseImage"
+        }
+      },
+      "173": {
+        "inputs": {
+          "value": 1,
+          "positive": [
+            "115",
+            0
+          ],
+          "id_embedding": [
+            "174",
+            0
+          ],
+          "control_net": [
+            "176",
+            0
+          ],
+          "image": [
+            "172",
+            0
+          ],
+          "negative": [
+            "115",
+            1
+          ],
+          "vae": [
+            "62",
+            0
+          ]
+        },
+        "class_type": "InfuseNetApply",
+        "_meta": {
+          "title": "InfuseNetApply"
+        }
+      },
+      "174": {
+        "inputs": {
+          "face_detector": [
+            "175",
+            0
+          ],
+          "arcface_model": [
+            "175",
+            1
+          ],
+          "image_proj_model": [
+            "175",
+            2
+          ],
+          "image": [
+            "56",
+            0
+          ]
+        },
+        "class_type": "ExtractIDEmbedding",
+        "_meta": {
+          "title": "ExtractIDEmbedding"
+        }
+      },
+      "175": {
+        "inputs": {
+          "filename": "aes_stage2/image_proj_model.bin"
+        },
+        "class_type": "IDEmbeddingModelLoader",
+        "_meta": {
+          "title": "IDEmbeddingModelLoader"
+        }
+      },
+      "176": {
+        "inputs": {
+          "filename": "aes_stage2/infusenet_aes_fp8e4m3fn.safetensors"
+        },
+        "class_type": "InfuseNetLoader",
+        "_meta": {
+          "title": "InfuseNetLoader"
+        }
+      },
+      "177": {
+        "inputs": {
+          "filename": "flux1/flux1-dev-Q8_0.gguf"
+        },
+        "class_type": "UnetLoaderGGUF",
+        "_meta": {
+          "title": "UnetLoaderGGUF"
+        }
+      },
+      "179": {
+        "inputs": {
+          "text": ""
+        },
+        "class_type": "CR Prompt List",
+        "_meta": {
+          "title": "CR Prompt List"
+        }
+      },
+      "180": {
+        "inputs": {
+          "text": [
+            "179",
+            0
+          ]
+        },
+        "class_type": "CR Text Cycler",
+        "_meta": {
+          "title": "CR Text Cycler"
+        }
+      },
+      "185": {
+        "inputs": {
+          "filename": "flux2/flux2-dev-Q8_0.gguf"
+        },
+        "class_type": "UnetLoaderGGUF",
+        "_meta": {
+          "title": "UnetLoaderGGUF"
+        }
+      },
+      "187": {
+        "inputs": {
+          "images": [
+            "8",
+            0
+          ]
+        },
+        "class_type": "PreviewImage",
+        "_meta": {
+          "title": "PreviewImage"
+        }
+      },
+      "188": {
+        "inputs": {
+          "text": ""
+        },
+        "class_type": "CR Prompt List",
+        "_meta": {
+          "title": "CR Prompt List"
+        }
+      },
+      "189": {
+        "inputs": {
+          "text": [
+            "188",
+            0
+          ]
+        },
+        "class_type": "CR Text Cycler",
+        "_meta": {
+          "title": "CR Text Cycler"
+        }
+      },
+      "190": {
+        "inputs": {
+          "text": "Base Description::25-year-old Asian woman with medium-length straight black hair, brown eyes, athletic build, fair skin with light freckles, and distinct facial features",
+          "input_string": [
+            "189",
+            0
+          ]
+        },
+        "class_type": "StringMultiReplace",
+        "_meta": {
+          "title": "StringMultiReplace"
+        }
+      }
+    }
+  }
+}
